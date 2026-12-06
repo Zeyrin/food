@@ -14,16 +14,16 @@ const css = `
 @font-face{font-family:Baloo;font-weight:800;src:url(file://${FD}/baloo-2/package/files/baloo-2-latin-800-normal.woff)}
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Baloo,sans-serif;color:${K};
- background:radial-gradient(#14141412 2.2px,transparent 2.6px) 0 0/16px 16px,${CREAM}}
+ background:radial-gradient(#2B201B12 2.2px,transparent 2.6px) 0 0/16px 16px,${CREAM}}
 .hd{position:absolute;left:45px;right:45px;top:30px;height:70px;display:flex;align-items:center;gap:16px}
 .brand{font-family:Bangers;font-size:50px;letter-spacing:2px;line-height:1}
 .chip{background:${ORANGE};color:#fff;font-family:Bangers;font-size:30px;letter-spacing:1.5px;padding:6px 14px 2px;border:4px solid ${K};border-radius:10px;transform:rotate(-3deg)}
 .num{margin-left:auto;font-weight:700;font-size:30px}
-.panel{position:absolute;left:45px;top:115px;width:${PW}px;height:${PH}px;border:8px solid ${K};overflow:hidden;border-radius:6px}
+.panel{position:absolute;left:45px;top:115px;width:${PW}px;height:${PH}px;border:8px solid ${K};overflow:hidden;border-radius:18px 6px 22px 8px/8px 20px 6px 24px}
 .panel>*{position:absolute}
 .panel svg{left:-8px;top:-8px}
 .b{display:flex;align-items:center;justify-content:center;text-align:center;background:#fff;border:6px solid ${K};font-family:Hand;line-height:1.08;padding:14px 30px}
-.cap{background:${LIME};border:6px solid ${K};font-weight:700;font-size:34px;line-height:1.15;padding:12px 22px;box-shadow:7px 7px 0 ${K}}
+.cap{background:${LIME};border:6px solid ${K};border-radius:4px 14px 6px 12px/12px 5px 14px 4px;font-weight:700;font-size:34px;line-height:1.15;padding:12px 22px;box-shadow:7px 7px 0 ${K}}
 .sfx{white-space:nowrap;font-family:Bangers;color:${ORANGE};-webkit-text-stroke:3px ${K};letter-spacing:2px;line-height:1}
 .title{left:0;right:0;top:26px;text-align:center;font-family:Bangers;font-size:92px;line-height:1.02;letter-spacing:1.5px}
 .title span{background:${LIME};padding:0 16px;border:6px solid ${K};display:inline-block;margin:6px 0;box-shadow:8px 8px 0 ${K}}
@@ -37,7 +37,7 @@ body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Ba
 .ft.brandbar .t{font-size:28px;font-weight:500}
 .ft.brandbar b{color:${LIME};font-weight:800}
 .ft.brandbar .url{margin-left:auto;font-family:Bangers;font-size:46px;color:${LIME};letter-spacing:1px}
-.card{background:#fff;border:7px solid ${K};box-shadow:12px 12px 0 ${K};border-radius:18px;padding:34px 40px}
+.card{background:#fff;border:7px solid ${K};box-shadow:10px 12px 0 ${K};border-radius:26px 12px 30px 14px/14px 28px 12px 30px;padding:34px 40px}
 .card h2{font-family:Bangers;font-weight:400;font-size:78px;color:${ORANGE};-webkit-text-stroke:2px ${K};letter-spacing:2px;line-height:1}
 .card .why{font-size:40px;font-weight:500;line-height:1.22;margin:18px 0 22px}
 .card .why b{background:${LIME};padding:0 6px;font-weight:800}
@@ -49,8 +49,8 @@ body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Ba
 
 function kitchen(bg, counter = 880, tiles = true) {
   let s = `<rect width="${PW + 20}" height="${PH + 20}" fill="${bg}"/>`;
-  s += `<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.6" fill="#14141414"/></pattern><rect width="${PW + 20}" height="${counter}" fill="url(#dots)"/>`;
-  if (tiles) for (let y = 120; y < counter; y += 120) s += `<path d="M0 ${y} L${PW + 20} ${y}" stroke="#14141410" stroke-width="3"/>`;
+  s += `<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.6" fill="#2B201B14"/></pattern><rect width="${PW + 20}" height="${counter}" fill="url(#dots)"/>`;
+  if (tiles) for (let y = 120; y < counter; y += 120) s += `<path d="M0 ${y} L${PW + 20} ${y}" stroke="#2B201B10" stroke-width="3"/>`;
   if (counter < PH + 10) s += `<rect x="-10" y="${counter}" width="${PW + 40}" height="${PH + 20 - counter}" fill="#E9B57F" stroke="${K}" stroke-width="7"/><rect x="-10" y="${counter}" width="${PW + 40}" height="22" fill="#D29A5E" stroke="${K}" stroke-width="7"/>`;
   return s;
 }
@@ -81,7 +81,7 @@ function bubbleParts(b) {
     under += `<polygon points="${p}" fill="#fff" stroke="${K}" stroke-width="12" stroke-linejoin="round"/>`;
     over += `<polygon points="${p}" fill="#fff"/>`;
   }
-  const rad = b.shape === 'rect' ? '36px' : '50%';
+  const rad = b.shape === 'rect' ? '36px' : '52% 48% 50% 50% / 55% 50% 50% 45%';
   html += `<div class="b" style="left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;border-radius:${rad};font-size:${fsz}px">${b.t}</div>`;
   return { under, over, html };
 }
@@ -89,11 +89,14 @@ function bubbleParts(b) {
 function slide({ ep, n, total = 5, art = '', bg = '#FFE3D3', counter = 880, tiles = true, title, bubbles = [], caps = [], sfx = [], card, footer, brand }) {
   const parts = bubbles.map(bubbleParts);
   const svg = (inner, extra = '') => `<svg width="${PW + 16}" height="${PH + 16}" viewBox="-8 -8 ${PW + 16} ${PH + 16}" xmlns="http://www.w3.org/2000/svg" ${extra}>${inner}</svg>`;
-  let p = svg(kitchen(bg, counter, tiles) + art);
+  const rough = (id, sc, fq, seed) => `<defs><filter id="${id}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="${fq}" numOctaves="2" seed="${seed}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="${sc}" xChannelSelector="R" yChannelSelector="G"/></filter></defs>`;
+  const seed = (Number(ep) * 7 + n) % 50;
+  const grain = `<filter id="grn"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0.17  0 0 0 0 0.12  0 0 0 0 0.1  0 0 0 0.5 0"/></filter>`;
+  let p = svg(rough('rgh', 9, 0.022, seed) + rough('rgh2', 12, 0.03, seed + 17) + `<defs>${grain}</defs>` + `<g filter="url(#rgh)">${kitchen(bg, counter, tiles)}</g><g filter="url(#rgh2)" opacity=".28">${art}</g><g filter="url(#rgh)">${art}</g><rect x="-8" y="-8" width="${PW + 16}" height="${PH + 16}" filter="url(#grn)" opacity=".18"/>`);
   if (title) p += `<div class="title">${title.map(l => `<span>${l}</span>`).join('<br>')}</div>`;
   if (card) p += `<div class="card" style="left:${card.x || 40}px;top:${card.y || 40}px;width:${card.w || 905}px">${nb(card.html)}</div>`;
-  if (card && card.art) p += svg(card.art);
-  p += svg(parts.map(x => x.under).join(''));
+  if (card && card.art) p += svg(rough('rgc', 9, 0.022, 3) + `<g filter="url(#rgc)">${card.art}</g>`);
+  p += svg(rough('rgb', 4, 0.02, 5) + `<g filter="url(#rgb)">${parts.map(x => x.under).join('')}</g>`);
   p += parts.map(x => x.html).join('');
   p += svg(parts.map(x => x.over).join(''));
   for (const c of caps) p += `<div class="cap" style="left:${c.x}px;top:${c.y}px;${c.w ? `width:${c.w}px;` : ''}transform:rotate(${c.r ?? -1.2}deg)">${nb(c.t)}</div>`;

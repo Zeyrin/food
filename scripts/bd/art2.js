@@ -1,6 +1,6 @@
 // Accessoires supplémentaires (épisodes 4 à 10)
 const A = require('./art');
-const K = '#141414', SW = 7;
+const K = '#2B201B', SW = 7;
 const st = `stroke="${K}" stroke-width="${SW}" stroke-linejoin="round" stroke-linecap="round"`;
 // visage simple autonome
 function mini(x, y, s = 1, ex = 'normal', m = 'smile', brow = '') {
@@ -59,7 +59,7 @@ const woodSpoon = (x, y, rot = 0, s = 1) => `<g transform="translate(${x},${y}) 
 const bubblesAround = (x, y, n = 8, r = 40) => Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2; return `<circle cx="${x + Math.cos(a) * r}" cy="${y + Math.sin(a) * r * .5}" r="7" fill="#fff" stroke="${K}" stroke-width="3"/>`; }).join('');
 
 const chiliBowl = (x, y, s = 1) => A.bowl(x, y, s, '#2F7FD1', `<path d="M-160 4 C-150 -40 -80 -70 0 -72 C80 -70 150 -40 160 4Z" fill="#A8321E"/>` + [[-90, -25], [-30, -45], [40, -35], [100, -20], [0, -15]].map(([a, b]) => `<ellipse cx="${a}" cy="${b}" rx="15" ry="10" fill="#5B1E14" stroke-width="4"/>`).join('') + `<g fill="#FFD84D" stroke="none"><circle cx="-60" cy="-40" r="7"/><circle cx="70" cy="-50" r="7"/></g><path d="M20 -60 q10 -10 25 -5" stroke="#7FB04A" stroke-width="7" fill="none"/>`);
-const bean = (x, y, s = 1, rot = 0, f = ['happy', 'grin']) => `<g transform="translate(${x},${y}) rotate(${rot}) scale(${s})" ${st}><path d="M-40 -20 C-40 -50 10 -50 30 -35 C55 -15 50 30 20 35 C0 38 -5 20 -20 22 C-40 24 -40 5 -40 -20Z" fill="#8B2A1E"/>${mini(4, -6, .7, ...f).replace(/stroke="#141414"/, 'stroke="#FFF8EF"')}</g>`;
+const bean = (x, y, s = 1, rot = 0, f = ['happy', 'grin']) => `<g transform="translate(${x},${y}) rotate(${rot}) scale(${s})" ${st}><path d="M-40 -20 C-40 -50 10 -50 30 -35 C55 -15 50 30 20 35 C0 38 -5 20 -20 22 C-40 24 -40 5 -40 -20Z" fill="#8B2A1E"/>${mini(4, -6, .7, ...f).replace(/stroke="#2B201B"/, 'stroke="#FFF8EF"')}</g>`;
 const spice = (x, y, s = 1, col = '#C98A2B', f = ['happy', 'grin'], rot = 0) => `<g transform="translate(${x},${y}) rotate(${rot}) scale(${s})" ${st}><ellipse rx="34" ry="44" fill="${col}"/><path d="M-10 -30 L-10 30 M10 -30 L10 30" stroke="#00000033" stroke-width="4"/>${mini(0, 0, .6, ...f)}</g>`;
 const fridge = (x, y, w = 600, h = 780) => `<g transform="translate(${x},${y})" ${st}><rect x="${-w / 2}" y="0" width="${w}" height="${h}" rx="24" fill="#EAF6FF"/><rect x="${-w / 2 + 30}" y="30" width="${w - 60}" height="${h - 60}" rx="12" fill="#CFEAFB"/><path d="M${-w / 2 + 30} ${h * .55} L${w / 2 - 30} ${h * .55}" stroke-width="8"/><circle cx="${w / 2 - 60}" cy="70" r="18" fill="#FFF27A" stroke-width="4"/></g>`;
 const cheeseBag = (x, y, s = 1, f = ['smirk', 'smirk'], rot = 0) => `<g transform="translate(${x},${y}) rotate(${rot}) scale(${s})" ${st}><path d="M-110 -150 L110 -150 L120 150 Q0 170 -120 150Z" fill="#3B7DD8"/><rect x="-110" y="-170" width="220" height="30" rx="6" fill="#2A5EAE"/><rect x="-80" y="-110" width="160" height="70" rx="10" fill="#FFF8EF" stroke-width="5"/><text x="0" y="-62" text-anchor="middle" font-family="Bangers" font-size="44" fill="${K}" stroke="none">RÂPÉ</text><ellipse cx="0" cy="60" rx="80" ry="55" fill="#FFF1B8" stroke-width="5"/>${mini(0, 55, 1.1, ...f)}</g>`;

@@ -3,8 +3,8 @@ const { slide } = require('./page');
 
 const tipCard = (why, steps, note) => `<h2>L'ASTUCE DE MÉMÉ POÊLE</h2><div class="why">${why}</div><ol>${steps.map((s, i) => `<li><i>${i + 1}</i><span>${s}</span></li>`).join('')}</ol>${note ? `<div class="note">${note}</div>` : ''}`;
 
-const grease = [[-150, 10], [130, -20], [90, 40], [-60, 45], [160, 25]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="26" ry="11" fill="#F7B733" stroke="#141414" stroke-width="4" opacity=".9"/>`).join('');
-const skinBits = [[-40, -5, 1], [50, 15, .8], [-110, 20, .6]].map(([x, y, s]) => `<path transform="translate(${x},${y}) scale(${s})" d="M-40 -10 L-20 -22 L0 -12 L25 -24 L40 -6 L28 14 L0 8 L-30 16Z" fill="#F6DCC4" stroke="#141414" stroke-width="5" stroke-linejoin="round"/>`).join('');
+const grease = [[-150, 10], [130, -20], [90, 40], [-60, 45], [160, 25]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="26" ry="11" fill="#F7B733" stroke="#2B201B" stroke-width="4" opacity=".9"/>`).join('');
+const skinBits = [[-40, -5, 1], [50, 15, .8], [-110, 20, .6]].map(([x, y, s]) => `<path transform="translate(${x},${y}) scale(${s})" d="M-40 -10 L-20 -22 L0 -12 L25 -24 L40 -6 L28 14 L0 8 L-30 16Z" fill="#F6DCC4" stroke="#2B201B" stroke-width="5" stroke-linejoin="round"/>`).join('');
 
 const EP = {};
 

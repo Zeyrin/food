@@ -8,7 +8,7 @@ const tipSlide = (why, steps, note, bubble, footer, bw = 620) => ({ bg: '#EEFBD0
   bubbles: [{ x: 25, y: 865, w: bw, h: 175, t: bubble, tail: [680, 920], fs: 42 }], footer });
 const brand = (r, l2 = 'La liste de courses se fait toute seule.') => `${r} dans fffood.<br>${l2}`;
 const steamy = (x, y, s = 1) => `<g opacity=".95">${A.steam(x, y, s).replace(/#fff/g, '#ffffff')}</g>`;
-const plate = (x, y, s = 1, inner = '') => `<g transform="translate(${x},${y}) scale(${s})" stroke="#141414" stroke-width="7"><ellipse rx="230" ry="62" fill="#fff"/><ellipse rx="170" ry="42" fill="#F3F3EE" stroke-width="4"/>${inner}</g>`;
+const plate = (x, y, s = 1, inner = '') => `<g transform="translate(${x},${y}) scale(${s})" stroke="#2B201B" stroke-width="7"><ellipse rx="230" ry="62" fill="#fff"/><ellipse rx="170" ry="42" fill="#F3F3EE" stroke-width="4"/>${inner}</g>`;
 
 // ÉP. 4 — légumes au four
 const crowd = (f, roast = false) => B.courgette(-150, -40, 1, f, roast) + B.carrot(-60, -70, .9, -20, f, roast) + B.broco(40, -70, .85, 10, f, roast) + B.courgette(140, -40, 1, f, roast) + B.carrot(-110, -10, .8, 70, f, roast) + B.broco(-10, -10, .75, -10, f, roast) + B.courgette(80, 0, .9, f, roast) + B.carrot(200, -20, .8, -60, f, roast);
@@ -26,7 +26,7 @@ EP[4] = { slug: 'ep4-legumes', name: 'Les légumes entassés', slides: [
       { x: 650, y: 340, w: 320, h: 170, t: 'Plus on est de fous…', tail: [840, 500], fs: 46 }],
     footer: 'Tous ensemble, serrés.' },
   { bg: '#FFE3B5',
-    art: `<g transform="translate(520,860) scale(1.25)">${B.tray(0, 0, 680)}<ellipse cx="0" cy="-8" rx="260" ry="20" fill="#9ED8F5" stroke="#141414" stroke-width="5"/><g transform="translate(0,-10)">${crowd(['cry', 'wavy'])}</g></g>` + A.steam(380, 650, 1.2) + A.steam(680, 640, 1.1) +
+    art: `<g transform="translate(520,860) scale(1.25)">${B.tray(0, 0, 680)}<ellipse cx="0" cy="-8" rx="260" ry="20" fill="#9ED8F5" stroke="#2B201B" stroke-width="5"/><g transform="translate(0,-10)">${crowd(['cry', 'wavy'])}</g></g>` + A.steam(380, 650, 1.2) + A.steam(680, 640, 1.1) +
       A.memeUp({ x: 135, y: 520, s: .55, eyes: 'open', mouth: 'flat', brow: 'up', rot: -8 }),
     caps: [{ x: 24, y: 24, w: 640, t: 'Au four, trop serrés, ils rendent leur eau et cuisent à la vapeur.' }],
     bubbles: [{ x: 590, y: 200, w: 370, h: 150, t: 'C’est un hammam, ici !', tail: [640, 620], fs: 46 }, { x: 30, y: 210, w: 360, h: 150, t: 'Ça, c’est pas rôtir.', tail: [130, 400], fs: 46 }],
@@ -45,7 +45,7 @@ EP[4] = { slug: 'ep4-legumes', name: 'Les légumes entassés', slides: [
 const penneIn = (n, col) => Array.from({ length: n }, (_, i) => B.penne(-150 + (i * 47) % 300, -5 + (i * 13) % 20, (i * 67) % 180, .55, col)).join('');
 EP[5] = { slug: 'ep5-huile-pates', name: 'L’huile dans l’eau des pâtes', slides: [
   { title: ['TU METS DE L’HUILE', 'DANS L’EAU DES PÂTES ?'], bg: '#E3F4FF',
-    art: B.pot(630, 600, .95) + `<path d="M470 470 Q520 520 560 600" stroke="#141414" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M470 470 Q520 520 560 600" stroke="#F7C531" stroke-width="8" fill="none" stroke-linecap="round"/>` +
+    art: B.pot(630, 600, .95) + `<path d="M470 470 Q520 520 560 600" stroke="#2B201B" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M470 470 Q520 520 560 600" stroke="#F7C531" stroke-width="8" fill="none" stroke-linecap="round"/>` +
       A.patate({ x: 210, y: 790, s: 1.0, eyes: 'happy', mouth: 'grin', brow: 'up', arms: { l: [-170, 90], r: [175, -150] } }) + B.oilBottle(420, 420, 125, .8),
     bubbles: [{ x: 25, y: 330, w: 380, h: 170, t: 'Comme ça, elles collent pas !', tail: [200, 520], fs: 46 }],
     footer: 'Épisode 5 · l’huile dans l’eau des pâtes' },
@@ -77,7 +77,7 @@ const oilSurface = (warm) => `<ellipse rx="205" ry="64" fill="${warm ? '#F7D774'
 EP[6] = { slug: 'ep6-falafels', name: 'Les falafels éponges', slides: [
   { title: ['TES FALAFELS BOIVENT', 'TOUTE L’HUILE ?'], bg: '#FFE9D6',
     art: A.patate({ x: 300, y: 770, s: 1.2, eyes: 'panic', mouth: 'wavy', brow: 'worried', drops: true, arms: { l: [-170, 100], r: [175, -60] }, hold: B.falafel(190, -130, .9, ['cry', 'wavy'], 'soggy') }) +
-      `<g fill="#F7C531" stroke="#141414" stroke-width="4">${[[520, 720], [540, 800], [505, 860]].map(([a, b]) => `<path d="M${a} ${b - 20} C${a + 10} ${b - 5} ${a + 12} ${b + 5} ${a} ${b + 10} C${a - 12} ${b + 5} ${a - 10} ${b - 5} ${a} ${b - 20}Z"/>`).join('')}</g>`,
+      `<g fill="#F7C531" stroke="#2B201B" stroke-width="4">${[[520, 720], [540, 800], [505, 860]].map(([a, b]) => `<path d="M${a} ${b - 20} C${a + 10} ${b - 5} ${a + 12} ${b + 5} ${a} ${b + 10} C${a - 12} ${b + 5} ${a - 10} ${b - 5} ${a} ${b - 20}Z"/>`).join('')}</g>`,
     bubbles: [{ x: 590, y: 340, w: 380, h: 170, t: 'Éponge ou falafel ?', tail: [560, 560], fs: 52 }],
     footer: 'Épisode 6 · les falafels éponges' },
   { bg: '#FFE9D6',
@@ -88,7 +88,7 @@ EP[6] = { slug: 'ep6-falafels', name: 'Les falafels éponges', slides: [
       { x: 30, y: 260, w: 400, h: 170, t: 'J’ai même pas eu le temps de chauffer…', tail: [500, 790], fs: 42 }],
     footer: 'Pas de grésillement. Mauvais signe.' },
   { bg: '#FFDCC2',
-    art: plate(495, 760, 1.5, `<ellipse cx="0" cy="10" rx="150" ry="30" fill="#F7C531" stroke="none" opacity=".8"/>` + B.falafel(-90, -20, .9, ['cry', 'frown'], 'soggy') + B.falafel(40, -10, .85, ['cry', 'wavy'], 'soggy') + `<g fill="#A07A3F" stroke="#141414" stroke-width="4"><circle cx="120" cy="10" r="14"/><circle cx="150" cy="-5" r="10"/><circle cx="135" cy="22" r="8"/></g>`) +
+    art: plate(495, 760, 1.5, `<ellipse cx="0" cy="10" rx="150" ry="30" fill="#F7C531" stroke="none" opacity=".8"/>` + B.falafel(-90, -20, .9, ['cry', 'frown'], 'soggy') + B.falafel(40, -10, .85, ['cry', 'wavy'], 'soggy') + `<g fill="#A07A3F" stroke="#2B201B" stroke-width="4"><circle cx="120" cy="10" r="14"/><circle cx="150" cy="-5" r="10"/><circle cx="135" cy="22" r="8"/></g>`) +
       A.patate({ x: 860, y: 820, s: .7, eyes: 'cry', mouth: 'frown', brow: 'worried' }),
     caps: [{ x: 24, y: 24, w: 640, t: 'Résultat : ils boivent l’huile, ramollissent et se défont.' }],
     bubbles: [{ x: 60, y: 250, w: 420, h: 160, t: 'On a trop bu…', tail: [380, 690], fs: 52 }],
@@ -117,7 +117,7 @@ EP[7] = { slug: 'ep7-chili', name: 'Le chili du lendemain', slides: [
     footer: 'Pas mal, sans plus.' },
   { bg: '#BFE3F7', tiles: false, counter: 2000,
     art: B.fridge(495, 150, 760, 880) + `<g>${B.bean(300, 500, 1.7, -15)}${B.spice(495, 480, 1.5, '#C98A2B', ['happy', 'grin'], 10)}${B.bean(690, 505, 1.7, 20, ['closed', 'grin'])}${B.spice(300, 800, 1.4, '#B8371E', ['happy', 'smile'], -10)}${B.bean(495, 810, 1.6, 5, ['happy', 'smile'])}${B.spice(690, 800, 1.4, '#7A5230', ['closed', 'grin'], 12)}</g>` +
-      `<g fill="#141414">${[[250, 380], [720, 400], [260, 700], [740, 700]].map(([a, b]) => `<g transform="translate(${a},${b})"><ellipse cx="0" cy="30" rx="16" ry="12"/><rect x="12" y="-20" width="6" height="52"/><path d="M14 -20 q20 6 24 24" stroke="#141414" stroke-width="6" fill="none"/></g>`).join('')}</g>`,
+      `<g fill="#2B201B">${[[250, 380], [720, 400], [260, 700], [740, 700]].map(([a, b]) => `<g transform="translate(${a},${b})"><ellipse cx="0" cy="30" rx="16" ry="12"/><rect x="12" y="-20" width="6" height="52"/><path d="M14 -20 q20 6 24 24" stroke="#2B201B" stroke-width="6" fill="none"/></g>`).join('')}</g>`,
     caps: [{ x: 24, y: 24, t: 'La nuit, au frigo…' }],
     bubbles: [{ x: 560, y: 170, w: 400, h: 150, t: 'On se mélange ?', tail: [510, 430], fs: 50 }, { x: 40, y: 905, w: 380, h: 130, t: 'Avec plaisir !', tail: [300, 870], fs: 50 }],
     footer: 'Les saveurs font connaissance.' },
@@ -173,7 +173,7 @@ EP[9] = { slug: 'ep9-riz-poke', name: 'Le riz du poke', slides: [
     bubbles: [{ x: 25, y: 170, w: 360, h: 150, t: 'Ouvrez-nous !', tail: [360, 500], fs: 50 }, { x: 600, y: 560, w: 360, h: 150, t: 'Fermé. Revenez demain.', tail: [690, 720], fs: 44 }],
     footer: 'Froid, le riz est fermé.' },
   { bg: '#D3F0E1',
-    art: A.bowl(495, 640, 1.6, '#CFEAFBcc', `<path d="M-160 4 C-150 -50 -80 -90 0 -95 C80 -90 150 -50 160 4Z" fill="#FBFBF5"/>`) + `<ellipse cx="495" cy="790" rx="170" ry="34" fill="#F3E6B8" stroke="#141414" stroke-width="5"/>` + B.mini(495, 785, 1.1, 'cry', 'frown') +
+    art: A.bowl(495, 640, 1.6, '#CFEAFBcc', `<path d="M-160 4 C-150 -50 -80 -90 0 -95 C80 -90 150 -50 160 4Z" fill="#FBFBF5"/>`) + `<ellipse cx="495" cy="790" rx="170" ry="34" fill="#F3E6B8" stroke="#2B201B" stroke-width="5"/>` + B.mini(495, 785, 1.1, 'cry', 'frown') +
       A.patate({ x: 150, y: 860, s: .65, eyes: 'normal', mouth: 'frown', brow: 'worried' }),
     caps: [{ x: 24, y: 24, w: 640, t: 'Froid, le riz n’absorbe plus : le vinaigre finit au fond du bol.' }],
     bubbles: [{ x: 560, y: 820, w: 400, h: 160, t: 'Je suis tout seul en bas…', tail: [600, 800], fs: 44 }],

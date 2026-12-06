@@ -1,5 +1,5 @@
 // Dessins vectoriels des personnages et accessoires (SVG)
-const K = '#141414', SW = 7;
+const K = '#2B201B', SW = 7;
 const CREAM = '#FFF8EF', LIME = '#C7FF4A', ORANGE = '#FF5A36';
 let uid = 0; const id = p => `${p}${++uid}`;
 
