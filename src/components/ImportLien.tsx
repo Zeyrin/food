@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { Recipe } from '../types'
 import { useLangue } from '../lib/i18n'
 import { extraireUrl, importerDepuisUrl } from '../lib/importerRecette'
+import { mesurer } from '../lib/mesure'
 import Icone from './Icone'
 import FormulaireRecette from './FormulaireRecette'
 
@@ -37,7 +38,9 @@ export default function ImportLien({ onAjouter, onRetour, adresseInitiale = '', 
     setEnCours(true)
     try {
       setBrouillon(await importerDepuisUrl(url))
+      mesurer('recette_importee', { resultat: 'lue' })
     } catch (e) {
+      mesurer('recette_importee', { resultat: 'echec' })
       setErreur(e instanceof Error ? e.message : t('import.erreurServeur'))
     } finally {
       setEnCours(false)

@@ -73,7 +73,7 @@ import { useMiseAJour } from './hooks/useMiseAJour'
 import { useDecalageBarreOutils } from './hooks/useDecalageBarreOutils'
 import { useEnteteDefilee } from './hooks/useEnteteDefilee'
 import { useLangue } from './lib/i18n'
-import { mesurer } from './lib/mesure'
+import { mesurer, suivreParcours } from './lib/mesure'
 import { titreRecette } from './lib/traduireRecette'
 
 const CORPUS: Recipe[] = corpus as Recipe[]
@@ -469,6 +469,9 @@ export default function App() {
   // `foyerCharge` distingue « pas encore lu » de « vraiment absent »,
   // pour ne pas flasher Bienvenue le temps que IndexedDB réponde.
   useEffect(() => {
+    // La provenance se lit sur l'adresse d'arrivée, avant que les
+    // `replaceState` plus bas n'en effacent l'invitation ou le menu.
+    void suivreParcours(location.href, document.referrer)
     void (async () => {
       try {
         const panier = await lireBasket()
