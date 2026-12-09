@@ -30,12 +30,10 @@ priorisera les requêtes où le site apparaît déjà sans être cliqué.
 
 - [x] menu de la semaine
 - [x] que manger ce soir
-- [ ] repas pas cher pour une famille
-- [x] menu végétarien de la semaine
 - [x] repas pas cher pour une famille
-- [ ] menu végétarien de la semaine
+- [x] menu végétarien de la semaine
 - [x] batch cooking de la semaine
-- [ ] menu de la semaine pour 2
+- [x] menu de la semaine pour 2
 - [x] que faire avec des restes de riz
 - [ ] plat mijoté facile pour le week-end
 - [ ] recettes avec des lentilles
