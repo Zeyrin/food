@@ -32,9 +32,9 @@ priorisera les requêtes où le site apparaît déjà sans être cliqué.
 - [x] que manger ce soir
 - [x] repas pas cher pour une famille
 - [x] menu végétarien de la semaine
-- [ ] batch cooking de la semaine
+- [x] batch cooking de la semaine
 - [x] menu de la semaine pour 2
-- [ ] que faire avec des restes de riz
+- [x] que faire avec des restes de riz
 - [ ] plat mijoté facile pour le week-end
 - [ ] recettes avec des lentilles
 - [ ] idées de dîner léger
