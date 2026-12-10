@@ -35,7 +35,7 @@ priorisera les requêtes où le site apparaît déjà sans être cliqué.
 - [x] batch cooking de la semaine
 - [x] menu de la semaine pour 2
 - [x] que faire avec des restes de riz
-- [ ] plat mijoté facile pour le week-end
+- [x] plat mijoté facile pour le week-end
 - [ ] recettes avec des lentilles
 - [ ] idées de dîner léger
 - [ ] menu de la semaine en hiver
