@@ -72,6 +72,7 @@ export type Geste =
   | 'minuteur_lance'
   | 'recette_collee'
   | 'offre_vue'
+  | 'offre_fermee'
   | 'abonnement_pris'
   | 'achats_restaures'
   | 'donnees_effacees'

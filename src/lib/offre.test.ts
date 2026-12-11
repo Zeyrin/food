@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { clePeriode, economieAnnuelle, essaiGratuit, estAVie, uniteDePeriode, type Formule } from './offre'
+import { avantagesPour, clePeriode, economieAnnuelle, essaiGratuit, estAVie, formuleParDefaut, uniteDePeriode, type Formule } from './offre'
 
 const formule = (f: Partial<Formule['product']> & { packageType?: string }): Formule => ({
   packageType: f.packageType ?? 'CUSTOM',
@@ -46,3 +46,13 @@ const aVie = formule({ packageType: 'LIFETIME', price: 59.99 })
 assert.equal(estAVie(aVie), true)
 assert.equal(estAVie(annuel), false)
 assert.equal(clePeriode(aVie), 'plus.periode.LIFETIME')
+
+// L'avantage demandé passe en tête ; sans raison, l'ordre d'origine.
+assert.deepEqual(avantagesPour('foyer'), ['foyer', 'recettes'])
+assert.deepEqual(avantagesPour('recettes'), ['recettes', 'foyer'])
+assert.deepEqual(avantagesPour(), ['recettes', 'foyer'])
+
+// L'annuelle est cochée par défaut, où que le store la range.
+assert.equal(formuleParDefaut([{ packageType: 'MONTHLY' }, { packageType: 'ANNUAL' }, { packageType: 'LIFETIME' }]), 1)
+assert.equal(formuleParDefaut([{ packageType: 'MONTHLY' }]), 0)
+assert.equal(formuleParDefaut([]), 0)

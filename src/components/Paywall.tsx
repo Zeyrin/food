@@ -3,7 +3,7 @@ import type { PurchasesPackage } from '@revenuecat/purchases-capacitor'
 import { acheter, chargerFormules, restaurer } from '../lib/abonnement'
 import { useLangue } from '../lib/i18n'
 import { mesurer } from '../lib/mesure'
-import { AVANTAGES, clePeriode, economieAnnuelle, essaiGratuit, estAVie, type Avantage, type Formule } from '../lib/offre'
+import { avantagesPour, clePeriode, economieAnnuelle, essaiGratuit, estAVie, formuleParDefaut, type Avantage, type Formule } from '../lib/offre'
 import { pageSite } from '../lib/plateforme'
 import Icone from './Icone'
 
@@ -35,7 +35,7 @@ export default function Paywall({ raison, onFermer, onAbonne }: Props) {
     chargerFormules()
       .then((f) => {
         setFormules(f)
-        setChoisie(0)
+        setChoisie(formuleParDefaut(f))
         setEtat(f.length > 0 ? 'pret' : 'indisponible')
       })
       .catch(() => setEtat('indisponible'))
@@ -145,7 +145,7 @@ export default function Paywall({ raison, onFermer, onAbonne }: Props) {
         <h2 id="titre-offre">{raison ? t(`plus.raison.${raison}`) : t('plus.titre')}</h2>
 
         <ul className="offre-avantages">
-          {AVANTAGES.map((a) => (
+          {avantagesPour(raison).map((a) => (
             <li key={a}>
               <Icone nom={a === 'recettes' ? 'crayon' : 'lien'} taille={20} />
               <div>

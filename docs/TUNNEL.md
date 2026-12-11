@@ -57,6 +57,7 @@ gestes.
 | Menu partagé | `menu_partage` | `voie` |
 | Recette importée par lien | `recette_importee` | `resultat` : `lue`, `echec` |
 | Offre FFFood+ vue (apps) | `offre_vue` | `raison` |
+| Offre fermée sans achat (apps) | `offre_fermee` | `raison` |
 | Abonnement pris (apps) | `abonnement_pris` | `formule` |
 | Retour un autre jour | `retour` | `semaine`, `absence` (jours depuis la visite précédente, max 30) |
 

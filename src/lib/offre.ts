@@ -29,6 +29,25 @@ export interface Formule {
 export const AVANTAGES = ['recettes', 'foyer'] as const
 export type Avantage = (typeof AVANTAGES)[number]
 
+/**
+ * Les avantages dans l'ordre de l'écran : celui que le geste vient de
+ * demander d'abord. Quelqu'un qui touchait « Inviter » doit lire
+ * « Le foyer partagé » en premier, pas sous un avantage qu'il n'a pas cherché.
+ */
+export function avantagesPour(raison?: Avantage): Avantage[] {
+  return raison ? [raison, ...AVANTAGES.filter((a) => a !== raison)] : [...AVANTAGES]
+}
+
+/**
+ * La formule cochée à l'ouverture : l'annuelle, qui porte l'essai gratuit
+ * et l'économie, quel que soit l'ordre renvoyé par le store ; sinon la
+ * première.
+ */
+export function formuleParDefaut(formules: Pick<Formule, 'packageType'>[]): number {
+  const i = formules.findIndex((f) => f.packageType === 'ANNUAL')
+  return i >= 0 ? i : 0
+}
+
 /** P1M → MONTH, P1Y → YEAR, P1W → WEEK ; null si inconnu. */
 export function uniteDePeriode(iso: string | null): Unite | null {
   const m = iso?.match(/^P(\d+)([DWMY])$/)
