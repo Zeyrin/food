@@ -22,6 +22,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 import { lireGuides, validerGuides, recettesCitees, rendreCorps, lienMenu } from './guides.mjs'
+import { INGREDIENTS, validerIngredients, recettesDe, quantiteParPersonne, vontAvec } from './ingredients.mjs'
 
 const racine = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(racine, 'dist')
@@ -32,6 +33,10 @@ const guides = lireGuides()
 {
   const erreurs = validerGuides(guides, recipes)
   if (erreurs.length) throw new Error(`Guides invalides :\n${erreurs.join('\n')}`)
+}
+{
+  const erreurs = validerIngredients(INGREDIENTS, recipes)
+  if (erreurs.length) throw new Error(`Pages ingrédient invalides :\n${erreurs.join('\n')}`)
 }
 
 /** Doit rester identique au `canonical` de index.html et au sitemap. */
@@ -311,13 +316,13 @@ ${ANALYTICS}
 <body>
 <header class="site">
   <a class="marque" href="/">FFFood</a>
-  <nav class="site"><a href="/recette/">Recettes</a><a href="/guides/">Guides</a></nav>
+  <nav class="site"><a href="/recette/">Recettes</a><a href="/ingredient/">Ingrédients</a><a href="/guides/">Guides</a></nav>
 </header>
 ${corps}
 <footer>
   <p>FFFood — les repas de la semaine, la liste de courses et le mode cuisson.
   Sans compte, gratuit, utilisable hors ligne en magasin.</p>
-  <p><a href="/recette/">Toutes les recettes</a> · <a href="/guides/">Guides</a> · <a href="/credits.html">Crédits photo</a></p>
+  <p><a href="/recette/">Toutes les recettes</a> · <a href="/ingredient/">Que faire avec…</a> · <a href="/guides/">Guides</a> · <a href="/credits.html">Crédits photo</a></p>
 </footer>
 </body>
 </html>
@@ -383,9 +388,16 @@ const GUIDES_PAR_RECETTE = new Map()
 for (const g of guides)
   for (const id of recettesCitees(g)) GUIDES_PAR_RECETTE.set(id, [...(GUIDES_PAR_RECETTE.get(id) ?? []), g])
 
+/** Pour chaque recette, les pages ingrédient qui la listent : le lien retour. */
+const RECETTES_ING = new Map(INGREDIENTS.map((i) => [i.slug, recettesDe(i, recipes)]))
+const INGREDIENTS_PAR_RECETTE = new Map()
+for (const i of INGREDIENTS)
+  for (const r of RECETTES_ING.get(i.slug)) INGREDIENTS_PAR_RECETTE.set(r.id, [...(INGREDIENTS_PAR_RECETTE.get(r.id) ?? []), i])
+
 function pageRecette(r) {
   const proches = VOISINES.get(r.id)
   const citee = GUIDES_PAR_RECETTE.get(r.id) ?? []
+  const pagesIng = INGREDIENTS_PAR_RECETTE.get(r.id) ?? []
   const corps = `<main>
   ${r.image ? `<img class="plat" src="${esc(r.image)}" width="800" height="600" alt="${esc(r.titre)}">` : ''}
   <h1>${esc(r.titre)}</h1>
@@ -433,6 +445,14 @@ ${proches
   <h2>Ce plat dans nos guides</h2>
   <ul class="liens">
 ${citee.map((g) => `    <li><a href="/guides/${esc(g.slug)}/">${esc(g.titre)}</a></li>`).join('\n')}
+  </ul>`
+    : ''
+}${
+  pagesIng.length > 0
+    ? `
+  <h2>D'autres idées avec ces ingrédients</h2>
+  <ul class="liens">
+${pagesIng.map((i) => `    <li><a href="/ingredient/${esc(i.slug)}/">Que faire avec ${esc(i.avec)}<span class="q">${RECETTES_ING.get(i.slug).length} recettes</span></a></li>`).join('\n')}
   </ul>`
     : ''
 }
@@ -632,6 +652,139 @@ ${guides
   })
 }
 
+// --- Pages « Que faire avec… » ----------------------------------------------
+
+/**
+ * Une page par ingrédient courant (liste et intros : scripts/ingredients.mjs).
+ * La page répond à « j'en ai, j'en fais quoi » : les plats les plus rapides
+ * d'abord, combien en prévoir par personne d'après les recettes elles-mêmes,
+ * ce qui revient avec, et un panier prêt à remplir.
+ */
+const urlIngredient = (i) => `${SITE}/ingredient/${i.slug}/`
+const PAGE_ING_PAR_NOM = new Map(INGREDIENTS.flatMap((i) => i.noms.map((n) => [n, i])))
+const PLATS_DANS_LE_MENU = 5
+
+function titreIngredient(i, n) {
+  const long = `Que faire avec ${i.avec} ? ${n} recettes faciles | FFFood`
+  return long.length <= TITRE_MAX ? long : `Que faire avec ${i.avec} ? ${n} recettes`
+}
+
+function phraseQuantite(i, q) {
+  if (!q) return ''
+  // Grammes et centilitres seulement : « ½ par personne » sans le nom de la
+  // pièce ne se lit pas, et le nom au singulier n'est pas dans le corpus.
+  const arrondi = { g: (n) => Math.max(5, Math.round(n / 5) * 5), cl: (n) => Math.max(1, Math.round(n)) }[q.unite]
+  if (!arrondi) return ''
+  const f = (n) => `${formatNombre(arrondi(n))} ${q.unite}`
+  const [min, med, max] = [q.min, q.mediane, q.max].map(f)
+  return min === max
+    ? `<p><b>Combien en prévoir ?</b> Dans ces recettes, on compte ${med} par personne.</p>`
+    : `<p><b>Combien en prévoir ?</b> Dans ces recettes, on compte le plus souvent ${med} par personne, de ${min} à ${max} selon le plat.</p>`
+}
+
+function jsonLdIngredient(i, recettes) {
+  const liste = {
+    '@type': 'ItemList',
+    name: `Que faire avec ${i.avec}`,
+    itemListElement: recettes.map((r, k) => ({ '@type': 'ListItem', position: k + 1, url: urlRecette(r) })),
+  }
+  const ariane = {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'FFFood', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Que faire avec…', item: `${SITE}/ingredient/` },
+      { '@type': 'ListItem', position: 3, name: i.nom, item: urlIngredient(i) },
+    ],
+  }
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': [liste, ariane] }).replace(/</g, '\\u003c')
+}
+
+function pageIngredient(i) {
+  const recettes = RECETTES_ING.get(i.slug)
+  const rapides = recettes.filter((r) => r.temps <= 30)
+  const autres = recettes.filter((r) => r.temps > 30)
+  const avec = vontAvec(i, recettes)
+  const menu = recettes.slice(0, PLATS_DANS_LE_MENU).map((r) => ({ id: r.id, portions: r.portions }))
+  const image = recettes.find((r) => r.image)
+  const guide = i.guide && guides.find((g) => g.slug === i.guide)
+  const voisines = INGREDIENTS.filter((x) => x !== i && avec.some((a) => x.noms.includes(a.nom)))
+  const suite = [...voisines, ...INGREDIENTS.filter((x) => x !== i && !voisines.includes(x))].slice(0, 6)
+  const section = (titre, liste) =>
+    liste.length ? `\n  <h2>${titre}</h2>\n  <div class="cartes">\n${liste.map((r) => `    ${carteRecette(r.id)}`).join('\n')}\n  </div>` : ''
+
+  const corps = `<main>
+<article>
+  <h1>Que faire avec ${esc(i.avec)} ?</h1>
+  <p class="meta">${recettes.length} recettes du catalogue FFFood${rapides.length ? `, dont ${rapides.length} en 30 minutes ou moins` : ''}</p>
+  <p>${esc(i.intro)}</p>
+  ${phraseQuantite(i, quantiteParPersonne(i, recettes))}
+${section(rapides.length && autres.length ? 'Prêt en 30 minutes ou moins' : 'Les recettes', rapides.length && autres.length ? rapides : recettes)}${
+  rapides.length && autres.length ? section('Quand on a plus de temps', autres) : ''
+}
+${
+  avec.length
+    ? `
+  <h2>Ça va bien avec</h2>
+  <p>Les ingrédients qu'on retrouve le plus souvent avec ${esc(i.avec)} dans ces recettes :</p>
+  <ul class="tags">${avec
+    .map((a) => {
+      const p = PAGE_ING_PAR_NOM.get(a.nom)
+      return `<li>${p ? `<a href="/ingredient/${esc(p.slug)}/">${esc(a.nom)}</a>` : esc(a.nom)}</li>`
+    })
+    .join('')}</ul>`
+    : ''
+}
+</article>
+<a class="cta" href="${esc(lienMenu(SITE, menu))}">Mettre ${menu.length} plats avec ${esc(i.avec)} dans mon panier
+    <span>La liste de courses se fait toute seule, triée par rayon. Gratuit, sans compte.</span></a>
+${guide ? `\n  <p>À lire aussi : <a href="/guides/${esc(guide.slug)}/">${esc(guide.titre)}</a></p>` : ''}
+  <h2>Que faire avec…</h2>
+  <ul class="liens">
+${suite.map((x) => `    <li><a href="/ingredient/${esc(x.slug)}/">${esc(x.nom)}<span class="q">${RECETTES_ING.get(x.slug).length} recettes</span></a></li>`).join('\n')}
+  </ul>
+</main>`
+
+  const desc = `${recettes.length} recettes avec ${i.avec}${
+    rapides.length ? `, dont ${rapides.length} en 30 minutes ou moins` : ''
+  }. Liste de courses triée par rayon en un clic, sans compte.`.slice(0, DESCRIPTION_MAX)
+
+  return page({
+    titre: titreIngredient(i, recettes.length),
+    desc,
+    url: urlIngredient(i),
+    image: image ? urlImage(image) : `${SITE}/og.jpg`,
+    imageTaille: image ? TAILLE_PHOTO : TAILLE_AFFICHE,
+    largeImage: true,
+    corps,
+    jsonld: jsonLdIngredient(i, recettes),
+    ogType: 'website',
+  })
+}
+
+function pageIndexIngredients() {
+  const tries = [...INGREDIENTS].sort((a, b) => a.nom.localeCompare(b.nom, 'fr'))
+  const corps = `<main>
+  <h1>Que faire avec…</h1>
+  <p class="meta">Il vous reste des courgettes, une boîte de pois chiches, du poulet ?
+  Choisissez l'ingrédient, on vous montre les recettes du catalogue qui l'utilisent.</p>
+  <ul class="liens">
+${tries.map((i) => `    <li><a href="/ingredient/${esc(i.slug)}/">${esc(i.nom)}<span class="q">${RECETTES_ING.get(i.slug).length} recettes</span></a></li>`).join('\n')}
+  </ul>
+  <a class="cta" href="/recette/">Voir toutes les recettes</a>
+</main>`
+  return page({
+    titre: 'Que faire avec… : recettes par ingrédient | FFFood',
+    desc: "Des idées de repas à partir de ce que vous avez déjà : œufs, courgettes, poulet, pois chiches… Recettes testées et liste de courses en un clic.",
+    url: `${SITE}/ingredient/`,
+    image: `${SITE}/og.jpg`,
+    imageTaille: TAILLE_AFFICHE,
+    largeImage: true,
+    corps,
+    jsonld: null,
+    ogType: 'website',
+  })
+}
+
 // --- Sitemap ----------------------------------------------------------------
 
 /**
@@ -645,6 +798,8 @@ function sitemap() {
     { loc: `${SITE}/recette/`, priority: '0.8' },
     { loc: `${SITE}/guides/`, priority: '0.8' },
     ...guides.map((g) => ({ loc: urlGuide(g), priority: '0.7', lastmod: g.misAJour })),
+    { loc: `${SITE}/ingredient/`, priority: '0.7' },
+    ...INGREDIENTS.map((i) => ({ loc: urlIngredient(i), priority: '0.6' })),
     ...recipes.map((r) => ({ loc: urlRecette(r), priority: '0.6' })),
   ]
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -746,6 +901,8 @@ for (const r of recipes) ecrire(`recette/${r.id}/index.html`, pageRecette(r))
 ecrire('recette/index.html', pageIndex())
 for (const g of guides) ecrire(`guides/${g.slug}/index.html`, pageGuide(g))
 ecrire('guides/index.html', pageIndexGuides())
+for (const i of INGREDIENTS) ecrire(`ingredient/${i.slug}/index.html`, pageIngredient(i))
+ecrire('ingredient/index.html', pageIndexIngredients())
 ecrire('404.html', page404())
 ecrire('sitemap.xml', sitemap())
 ecrire('rejoindre/index.html', pageRejoindre())
@@ -753,5 +910,5 @@ ecrire('menu/index.html', pageMenu())
 ecrire('partage/index.html', pagePartage())
 
 console.log(
-  `Prérendu : ${recipes.length} recettes, ${guides.length} guides, les deux index, la page 404, les pages d'invitation, de menu et de partage, et le sitemap.`,
+  `Prérendu : ${recipes.length} recettes, ${guides.length} guides, ${INGREDIENTS.length} pages ingrédient, les trois index, la page 404, les pages d'invitation, de menu et de partage, et le sitemap.`,
 )

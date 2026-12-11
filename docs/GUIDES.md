@@ -48,3 +48,20 @@ priorisera les requêtes où le site apparaît déjà sans être cliqué.
 - [ ] entrées faciles pour recevoir
 - [ ] plats du dimanche en famille
 - [ ] repas sans four
+
+## Pages « Que faire avec… » (`/ingredient/`)
+
+À côté des guides, une page par ingrédient courant, générée au build depuis le corpus
+(`scripts/ingredients.mjs`, rendue par `prerender.mjs`). Elle répond à la requête
+« que faire avec des courgettes » : les plats qui en contiennent, les plus rapides
+d'abord, combien en prévoir par personne (quand toutes les recettes comptent en g ou en
+cl), les ingrédients qui reviennent avec, et un panier de 5 plats prêt à remplir.
+
+- La liste est choisie à la main, avec une intro écrite pour chaque ingrédient. Rien
+  n'est ajouté automatiquement.
+- Même règle que les guides : au moins **4 vraies recettes**, sinon pas de page.
+  `npm run lint:ingredients` le vérifie (et que chaque nom existe dans le corpus).
+- Ajouter une page : une entrée dans `INGREDIENTS`, avec ses noms canoniques
+  (« poulet » regroupe `blanc de poulet` et `cuisse de poulet`), la forme
+  « avec des … » et une intro sans chiffre invérifiable.
+- Quand un ingrédient passe à 4 recettes (les lentilles en ont 3), sa page peut naître.
