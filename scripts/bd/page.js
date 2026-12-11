@@ -24,6 +24,7 @@ body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Ba
 .panel svg{left:-8px;top:-8px}
 .b{display:flex;align-items:center;justify-content:center;text-align:center;background:#fff;border:6px solid ${K};font-family:Hand;line-height:1.08;padding:14px 30px}
 .cap{background:${LIME};border:6px solid ${K};border-radius:4px 14px 6px 12px/12px 5px 14px 4px;font-weight:700;font-size:34px;line-height:1.15;padding:12px 22px;box-shadow:7px 7px 0 ${K}}
+.cap.cta{background:#FFF27A;font-size:36px;text-align:center;line-height:1.2}.cap.cta b{font-family:Bangers;font-weight:400;font-size:62px;color:${ORANGE};-webkit-text-stroke:2px ${K};letter-spacing:2px;display:block;line-height:1}
 .sfx{white-space:nowrap;font-family:Bangers;color:${ORANGE};-webkit-text-stroke:3px ${K};letter-spacing:2px;line-height:1}
 .title{left:0;right:0;top:26px;text-align:center;font-family:Bangers;font-size:92px;line-height:1.02;letter-spacing:1.5px}
 .title span{background:${LIME};padding:0 16px;border:6px solid ${K};display:inline-block;margin:6px 0;box-shadow:8px 8px 0 ${K}}
@@ -99,7 +100,7 @@ function slide({ ep, n, total = 5, art = '', bg = '#FFE3D3', counter = 880, tile
   p += svg(rough('rgb', 4, 0.02, 5) + `<g filter="url(#rgb)">${parts.map(x => x.under).join('')}</g>`);
   p += parts.map(x => x.html).join('');
   p += svg(parts.map(x => x.over).join(''));
-  for (const c of caps) p += `<div class="cap" style="left:${c.x}px;top:${c.y}px;${c.w ? `width:${c.w}px;` : ''}transform:rotate(${c.r ?? -1.2}deg)">${nb(c.t)}</div>`;
+  for (const c of caps) p += `<div class="cap ${c.cls || ''}" style="left:${c.x}px;top:${c.y}px;${c.w ? `width:${c.w}px;` : ''}transform:rotate(${c.r ?? -1.2}deg)">${nb(c.t)}</div>`;
   for (const s of sfx) p += `<div class="sfx" style="left:${s.x}px;top:${s.y}px;font-size:${s.fs || 80}px;transform:rotate(${s.r || 0}deg);${s.col ? `color:${s.col};` : ''}">${s.t}</div>`;
   let ft;
   if (brand) ft = `<div class="ft brandbar"><img src="${ICON}"><div class="t">${brand}</div><div class="url">fffood.fr</div></div>`;
