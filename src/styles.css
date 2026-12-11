@@ -2399,6 +2399,256 @@ button.discret.danger {
   color: var(--encre);
 }
 
+/* Échelle de piquant. Une seule carte, de la même famille que le réglage
+   des parts juste au-dessus, mais qui chauffe : chaque cran porte sa
+   propre couleur, de l'ambre au rouge brique, et sa dose exacte. On lit
+   le chiffre avant le mot — c'est lui qui rassure. */
+.reglage-piquant {
+  --chaleur-1: #b5770c;
+  --chaleur-2: #d9701e;
+  --chaleur-3: #c4452a;
+  --chaleur-4: #9b1f24;
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: var(--rayon);
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgb(196 69 42 / 0.1), transparent 60%),
+    var(--carte-basse);
+  box-shadow: inset 0 0 0 1px var(--filet);
+}
+
+.reglage-piquant-entete {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 4px 12px;
+}
+
+.reglage-piquant-entete > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.reglage-piquant-entete b {
+  font-size: 16px;
+}
+
+.reglage-piquant-nom {
+  color: var(--encre-douce);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.reglage-piquant-nom::first-letter {
+  text-transform: uppercase;
+}
+
+.reglage-piquant-picto {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: var(--terracotta-doux);
+  font-size: 22px;
+}
+
+.echelle-piquant {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.cran-piquant {
+  --chaleur: var(--encre-douce);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  min-height: 76px;
+  padding: 10px 2px 8px;
+  border: 0;
+  border-radius: var(--rayon-petit);
+  background: var(--carte);
+  color: var(--encre);
+  font: inherit;
+  box-shadow: inset 0 0 0 1px var(--filet);
+  cursor: pointer;
+  transition:
+    background var(--court4) var(--standard),
+    color var(--court4) var(--standard),
+    transform var(--court3) var(--ressort),
+    box-shadow var(--court4) var(--standard);
+}
+
+.cran-piquant[data-niveau='1'] { --chaleur: var(--chaleur-1); }
+.cran-piquant[data-niveau='2'] { --chaleur: var(--chaleur-2); }
+.cran-piquant[data-niveau='3'] { --chaleur: var(--chaleur-3); }
+.cran-piquant[data-niveau='4'] { --chaleur: var(--chaleur-4); }
+
+.cran-piquant:active {
+  transform: scale(0.96);
+}
+
+.cran-piquant[aria-checked='true'] {
+  background: var(--chaleur);
+  color: #fff;
+  box-shadow: 0 6px 14px -6px var(--chaleur);
+}
+
+.cran-piquant[data-niveau='0'][aria-checked='true'] {
+  background: var(--encre);
+  color: var(--papier);
+  box-shadow: none;
+}
+
+.cran-piquant-jauge {
+  display: flex;
+  gap: 3px;
+  height: 8px;
+}
+
+.cran-piquant-jauge i {
+  width: 6px;
+  height: 8px;
+  border-radius: 3px 3px 4px 4px;
+  background: var(--filet-fort);
+}
+
+.cran-piquant-jauge i[data-plein] {
+  background: var(--chaleur);
+}
+
+.cran-piquant[aria-checked='true'] .cran-piquant-jauge i {
+  background: rgb(255 255 255 / 0.35);
+}
+
+.cran-piquant[aria-checked='true'] .cran-piquant-jauge i[data-plein] {
+  background: #fff;
+}
+
+.cran-piquant-libelle {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.cran-piquant-dose {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  text-align: center;
+  opacity: 0.8;
+}
+
+.bascule-piquant {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 10px 4px 2px;
+  border-top: 1px solid var(--filet);
+  cursor: pointer;
+}
+
+.bascule-piquant > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bascule-piquant .aide {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* Interrupteur maison : la case native ne dit pas « on/off » au pouce. */
+.bascule-piquant input {
+  flex: none;
+  appearance: none;
+  position: relative;
+  width: 52px;
+  height: 32px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--trait);
+  cursor: pointer;
+  transition: background var(--court4) var(--standard);
+}
+
+.bascule-piquant input::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--ombre-plate);
+  transition: transform var(--court4) var(--ressort);
+}
+
+.bascule-piquant input:checked {
+  background: var(--chaleur-3);
+}
+
+.bascule-piquant input:checked::after {
+  transform: translateX(20px);
+}
+
+.bascule-piquant input:focus-visible,
+.cran-piquant:focus-visible {
+  outline: 3px solid var(--chaleur-2);
+  outline-offset: 2px;
+}
+
+.resume-piquant {
+  margin: 10px 4px 0;
+  color: var(--encre);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.consigne-piquant {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--rayon-petit);
+  background: var(--terracotta-doux);
+  color: var(--encre);
+  border-left: 4px solid var(--terracotta);
+}
+
+.consigne-piquant b {
+  color: var(--terracotta);
+  font-size: 14px;
+}
+
+.consigne-piquant p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.rangee-a-part em {
+  color: var(--terracotta);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cran-piquant,
+  .bascule-piquant input,
+  .bascule-piquant input::after {
+    transition: none;
+  }
+}
+
 /* Les ingrédients de la fiche portent le même pictogramme que les tuiles
    « Chez moi » : un ingrédient se reconnaît pareil d'un écran à l'autre. */
 .rangee-ingredient {

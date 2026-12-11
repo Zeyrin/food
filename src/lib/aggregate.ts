@@ -3,6 +3,7 @@ import { normaliserTexte } from './texte'
 import { RAYONS } from '../types'
 import { traduire } from './i18n'
 import { rayonDe } from './rayons'
+import { appliquerPiment, reglageDe } from './piment'
 
 /**
  * Unités convertibles vers une unité de base. Tout ce qui n'est pas
@@ -46,12 +47,15 @@ export function buildList(
     const recipe = byId.get(entry.recipeId)
     if (!recipe) continue
 
-    const facteur = entry.portions / recipe.portions
+    // Recette à ses parts, piquant compris : le piment dosé remplace celui
+    // d'origine, et un piment « à part » s'achète quand même.
+    const { recette, piment } = appliquerPiment(redimensionnerRecette(recipe, entry.portions), reglageDe(entry))
+    const aAcheter = piment?.aPart ? [...recette.ingredients, piment.ingredient] : recette.ingredients
 
-    for (const ing of recipe.ingredients) {
+    for (const ing of aAcheter) {
       if (ing.placard && !options.inclurePlacard) continue
 
-      const { quantite, unite } = toBase(ing.quantite * facteur, ing.unite)
+      const { quantite, unite } = toBase(ing.quantite, ing.unite)
       const normal = `${normaliserTexte(ing.nom).replace(/s$/, '')}|${unite}`
       const key = parNom.get(normal) ?? `${ing.nom}|${unite}`
       parNom.set(normal, key)

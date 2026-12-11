@@ -7,7 +7,7 @@ import type { Minuteurs } from '../hooks/useMinuteurs'
 import { ecrireProgression, lireProgression, oublierProgression } from '../lib/progressionCuisson'
 import { useLangue } from '../lib/i18n'
 import { emojiIngredient } from '../lib/emojiIngredient'
-import { recetteAffichee } from '../lib/traduireRecette'
+import { nomIngredient, recetteAffichee } from '../lib/traduireRecette'
 import BandeauMinuteur from '../components/BandeauMinuteur'
 import { mesurer } from '../lib/mesure'
 import Icone from '../components/Icone'
@@ -15,6 +15,8 @@ import ImageRecette from '../components/ImageRecette'
 import AssietteRecette from '../components/AssietteRecette'
 import VignettePlaceholder from '../components/VignettePlaceholder'
 import { teinteRecette } from '../lib/identite'
+import type { PimentApplique } from '../lib/piment'
+import { ConsigneAPart } from '../components/ReglagePiquant'
 
 /**
  * Les confettis de fin de recette : positions, teintes et délais fixés
@@ -37,9 +39,18 @@ interface Props {
   onOuvrirMinuteurs: () => void
   onVerdict: (v: Verdict) => void
   onQuitter: () => void
+  /** Piment servi à part : la consigne s'affiche avant de commencer. */
+  pimentAPart?: PimentApplique
 }
 
-export default function Cuisson({ recette, minuteurs, onOuvrirMinuteurs, onVerdict, onQuitter }: Props) {
+export default function Cuisson({
+  recette,
+  minuteurs,
+  onOuvrirMinuteurs,
+  onVerdict,
+  onQuitter,
+  pimentAPart,
+}: Props) {
   const { t, langue } = useLangue()
   const [index, setIndex] = useState(-1)
   // Lu une seule fois au montage : la valeur ne doit pas disparaître de
@@ -187,6 +198,12 @@ export default function Cuisson({ recette, minuteurs, onOuvrirMinuteurs, onVerdi
             <span className="qte">{formatQuantite(ing)}</span>
           </div>
         ))}
+        {pimentAPart && (
+          <ConsigneAPart
+            piment={pimentAPart.piment}
+            dose={`${formatQuantite(pimentAPart.ingredient)} ${nomIngredient(pimentAPart.ingredient.nom, langue)}`}
+          />
+        )}
         <h2>{t('cuisson.titreEtapes', { n: affichee.etapes.length })}</h2>
         <ol className="apercu-etapes">
           {affichee.etapes.map((etape, i) => (

@@ -13,6 +13,8 @@ import { ORIGINE_PUBLIQUE } from '../lib/plateforme'
 import Icone from '../components/Icone'
 import ImageRecette from '../components/ImageRecette'
 import VignettePlaceholder from '../components/VignettePlaceholder'
+import ReglagePiquant from '../components/ReglagePiquant'
+import { appliquerPiment, profilPiment, type ReglagePiment } from '../lib/piment'
 
 interface Props {
   recette: Recipe
@@ -21,8 +23,12 @@ interface Props {
   dansPanier: boolean
   /** Aimée après cuisson, ou écrite par le foyer (voir lib/favoris.ts). */
   favori: boolean
-  /** Ajoute (avec le nombre de parts choisi ici) ou retire du panier. */
-  onBasculerPanier: (portions: number) => void
+  /** Piquant retenu au panier, s'il y en a un. */
+  piment: ReglagePiment | undefined
+  /** Ajoute (avec les parts et le piquant choisis ici) ou retire du panier. */
+  onBasculerPanier: (portions: number, piment: ReglagePiment | undefined) => void
+  /** Change le piquant d'un plat déjà au panier. */
+  onPiment: (piment: ReglagePiment | undefined) => void
   /** Change les parts d'un plat déjà au panier. */
   onPortions: (portions: number) => void
   onCuisiner: () => void
@@ -52,7 +58,9 @@ export default function DetailRecette({
   portions,
   dansPanier,
   favori,
+  piment,
   onBasculerPanier,
+  onPiment,
   onPortions,
   onCuisiner,
   onModifier,
@@ -110,7 +118,18 @@ export default function DetailRecette({
     if (dansPanier) onPortions(parts)
   }
 
-  const doses = redimensionnerRecette(recette, choix).ingredients
+  /* Même logique que les parts : réglé ici, écrit au panier s'il y est. */
+  const profil = profilPiment(recette)
+  const [reglage, setReglage] = useState(piment)
+  useEffect(() => setReglage(piment), [piment])
+  const changerPiquant = (r: ReglagePiment | undefined) => {
+    setReglage(r)
+    if (r) mesurer('piquant_choisi', { niveau: r.niveau, aPart: r.aPart ? 1 : 0 })
+    if (dansPanier) onPiment(r)
+  }
+
+  const { recette: pimentee, piment: applique } = appliquerPiment(redimensionnerRecette(recette, choix), reglage)
+  const doses = pimentee.ingredients
 
   /**
    * Le lien partagé vise la page publique du plat, pas l'app : elle se lit
@@ -212,6 +231,10 @@ export default function DetailRecette({
         </div>
       </div>
 
+      {profil && (
+        <ReglagePiquant profil={profil} portions={choix} reglage={reglage} onChange={changerPiquant} />
+      )}
+
       <div className="puces-info">
         {favori && (
           <span className="puce-info puce-favori">
@@ -241,6 +264,17 @@ export default function DetailRecette({
           <span className="qte">{formatQuantite(ing)}</span>
         </div>
       ))}
+      {applique?.aPart && (
+        <div className="rangee rangee-lecture rangee-ingredient rangee-a-part">
+          <span className="emoji-ingredient" aria-hidden="true">
+            🌶️
+          </span>
+          <span className="nom">
+            {nomIngredient(applique.ingredient.nom, langue)} <em>{t('piment.aPartIngredient')}</em>
+          </span>
+          <span className="qte">{formatQuantite(applique.ingredient)}</span>
+        </div>
+      )}
 
       <h2>{t('detail.etapes')}</h2>
       <ol className="apercu-etapes">
@@ -292,7 +326,7 @@ export default function DetailRecette({
 
       <div className="barre-actions">
         <div className="barre-actions-ligne">
-          <button className="principal" onClick={() => onBasculerPanier(choix)}>
+          <button className="principal" onClick={() => onBasculerPanier(choix, reglage)}>
             <Icone nom={dansPanier ? 'coche' : 'plus'} taille={20} />
             {dansPanier ? t('detail.retirerDuPanier') : t('detail.ajouterAuPanier')}
           </button>
