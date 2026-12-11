@@ -36,8 +36,8 @@ priorisera les requêtes où le site apparaît déjà sans être cliqué.
 - [x] menu de la semaine pour 2
 - [x] que faire avec des restes de riz
 - [ ] plat mijoté facile pour le week-end
-- [ ] recettes avec des lentilles
-- [ ] idées de dîner léger
+- [ ] recettes avec des lentilles (en attente : 3 recettes de lentilles au catalogue, il en faut au moins 4)
+- [x] idées de dîner léger
 - [ ] menu de la semaine en hiver
 - [ ] recettes thaïes faciles à la maison
 - [ ] que faire avec du chou-fleur
