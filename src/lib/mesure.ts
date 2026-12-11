@@ -60,6 +60,7 @@ export type Geste =
   | 'visite_terminee'
   | 'visite_passee'
   | 'fiche_ouverte'
+  | 'piquant_choisi'
   | 'plat_ajoute_au_panier'
   | 'plat_retire_du_panier'
   | 'liste_generee'

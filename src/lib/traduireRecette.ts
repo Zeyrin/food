@@ -1,5 +1,6 @@
 import type { Recipe, RecipeIngredient } from '../types'
 import corpus from '../data/recipes.json'
+import { NOMS_PIMENTS_EN } from './piment'
 import glossaire from '../data/glossaire.en.json'
 import traductions from '../data/recipes.en.json'
 import type { Langue } from './i18n'
@@ -33,7 +34,7 @@ const tags = glossaire.tags as Record<string, string | undefined>
  * tel qu'il l'a écrit, ce qui vaut mieux qu'un blanc.
  */
 export const nomIngredient = (nom: string, langue: Langue): string =>
-  (langue === 'en' ? noms[nom] : undefined) ?? nom
+  (langue === 'en' ? (noms[nom] ?? NOMS_PIMENTS_EN[nom]) : undefined) ?? nom
 
 /** Idem pour un tag du catalogue (« végé », « mijoté »). */
 export const nomTag = (tag: string, langue: Langue): string =>

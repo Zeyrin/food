@@ -93,6 +93,12 @@ export interface Recipe {
 export interface BasketEntry {
   recipeId: string
   portions: number
+  /**
+   * Le piquant choisi pour ce plat (voir lib/piment.ts). Absent : la
+   * recette telle qu'écrite. Il voyage avec le panier, donc les deux
+   * téléphones du foyer cuisinent et achètent la même dose.
+   */
+  piment?: { niveau: 'doux' | 'moyen' | 'releve' | 'tres-fort'; aPart?: boolean }
 }
 
 /** Une ligne de liste de courses, après agrégation. */

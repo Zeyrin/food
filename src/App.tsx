@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom'
 import corpus from './data/recipes.json'
 import type { BasketEntry, ListState, Onglet, Recipe, Verdict } from './types'
 import { buildList, redimensionnerRecette } from './lib/aggregate'
+import { appliquerPiment, reglageDe } from './lib/piment'
 import { cuisineRecemment, tousLesTags, type Historique } from './lib/propose'
 import { estFavorite, favoris } from './lib/favoris'
 import {
@@ -981,11 +982,18 @@ export default function App() {
       // Les doses suivent les parts retenues dans le panier, pas celles
       // écrites au catalogue — sinon la liste de courses et le mode
       // cuisson racontent deux quantités différentes pour le même plat.
-      const portionsCible = basket.find((e) => e.recipeId === recette.id)?.portions ?? recette.portions
+      const entree = basket.find((e) => e.recipeId === recette.id)
+      const portionsCible = entree?.portions ?? recette.portions
+      // Le piquant aussi : la dose choisie sur la fiche est celle qu'on cuisine.
+      const { recette: aCuisiner, piment } = appliquerPiment(
+        redimensionnerRecette(recette, portionsCible),
+        reglageDe(entree),
+      )
       return (
         <>
           <Cuisson
-            recette={redimensionnerRecette(recette, portionsCible)}
+            recette={aCuisiner}
+            pimentAPart={piment?.aPart ? piment : undefined}
             minuteurs={minuteurs}
             onOuvrirMinuteurs={() => setPanneauMinuteurs(true)}
             onVerdict={async (v) => {
@@ -1030,11 +1038,21 @@ export default function App() {
           portions={basket.find((e) => e.recipeId === recette.id)?.portions ?? recette.portions}
           dansPanier={basket.some((e) => e.recipeId === recette.id)}
           favori={estFavorite(recette, historique)}
-          onBasculerPanier={(portions) =>
+          piment={reglageDe(basket.find((e) => e.recipeId === recette.id))}
+          onBasculerPanier={(portions, piment) =>
             majBasket(
               basket.some((e) => e.recipeId === recette.id)
                 ? basket.filter((e) => e.recipeId !== recette.id)
-                : [...basket, { recipeId: recette.id, portions }],
+                : [...basket, { recipeId: recette.id, portions, ...(piment ? { piment } : {}) }],
+            )
+          }
+          onPiment={(piment) =>
+            majBasket(
+              basket.map((e) => {
+                if (e.recipeId !== recette.id) return e
+                const { piment: _ancien, ...reste } = e
+                return piment ? { ...reste, piment } : reste
+              }),
             )
           }
           onPortions={(portions) =>
