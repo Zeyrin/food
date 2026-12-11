@@ -3,6 +3,8 @@ import type { BasketEntry, Recipe, Verdict } from '../types'
 import type { ConfigMagasins } from './magasins'
 import { CONFIG_PAR_DEFAUT, normaliserConfig } from './magasins'
 import type { Historique } from './propose'
+import type { EtatParcours } from './parcours'
+import { validerParcours } from './parcours'
 
 /**
  * Tout ce qui est personnel vit ici, hors ligne, sans compte.
@@ -17,6 +19,7 @@ const K_MAGASINS = 'magasins'
 const K_FOYER_PRECEDENT = 'foyerPrecedent'
 const K_PRENOM = 'prenomProfil'
 const K_CATALOGUE = 'catalogue'
+const K_PARCOURS = 'parcours'
 
 const HISTORIQUE_VIDE: Historique = { derniereFois: {}, verdicts: {} }
 
@@ -228,4 +231,17 @@ export async function lirePrenom(): Promise<string> {
 
 export async function ecrirePrenom(prenom: string): Promise<void> {
   await ecrire(K_PRENOM, prenom)
+}
+
+/**
+ * Le parcours de l'appareil (première visite, provenance, dernière
+ * visite) : reste ici, seules une semaine et une provenance en sortent
+ * (voir parcours.ts). Effacé par « Effacer mes données » comme le reste.
+ */
+export async function lireParcours(): Promise<EtatParcours | null> {
+  return validerParcours(await lire<unknown>(K_PARCOURS, null))
+}
+
+export async function ecrireParcours(etat: EtatParcours): Promise<void> {
+  await ecrire(K_PARCOURS, etat)
 }
