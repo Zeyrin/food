@@ -226,6 +226,7 @@ Puis `npm run lint:recipes` et `npm run verifier` (la traduction anglaise est ex
 | [docs/CONCEPTION.md](docs/CONCEPTION.md) | Chaque choix et pourquoi : données, partage, hors ligne, rayons, SEO, mises à jour |
 | [PARCOURS.md](PARCOURS.md) | Le besoin et le parcours utilisateur |
 | [STORES.md](STORES.md) | Les apps Android et iOS (Capacitor) |
+| [docs/FICHE-STORE.md](docs/FICHE-STORE.md) | Les textes des fiches App Store et Google Play |
 | [LANCEMENT.md](LANCEMENT.md) | La stratégie de lancement |
 
 <br />

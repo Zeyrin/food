@@ -62,7 +62,12 @@ export function FournisseurPlus({ children }: { children: ReactNode }) {
       {offre && (
         <Paywall
           raison={offre.raison}
-          onFermer={() => setOffre(null)}
+          onFermer={() => {
+            // Sans cet événement, `offre_vue` sans `abonnement_pris` mêlait
+            // ceux qui ferment et ceux dont l'achat échoue.
+            mesurer('offre_fermee', { raison: offre.raison ?? 'reglages' })
+            setOffre(null)
+          }}
           onAbonne={() => {
             setPlus(true)
             const ensuite = offre.ensuite

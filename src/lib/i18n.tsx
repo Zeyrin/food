@@ -11,8 +11,8 @@ const fr: Dico = {
     titre: 'Votre cuisine, votre maison',
     fermer: "Fermer l'offre",
     raison: {
-      recettes: 'Ajouter vos recettes fait partie de FFFood+',
-      foyer: 'Inviter quelqu\'un dans la maison fait partie de FFFood+',
+      recettes: 'Ajoutez vos recettes à côté des nôtres',
+      foyer: 'Faites les courses à deux, sur la même liste',
     },
     avantage: {
       recettes: {
@@ -778,8 +778,8 @@ const en: Dico = {
     titre: 'Your kitchen, your household',
     fermer: 'Close the offer',
     raison: {
-      recettes: 'Adding your own recipes is part of FFFood+',
-      foyer: 'Inviting someone into your household is part of FFFood+',
+      recettes: 'Add your own recipes next to ours',
+      foyer: 'Shop together, on the same list',
     },
     avantage: {
       recettes: {
