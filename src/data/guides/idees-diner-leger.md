@@ -1,13 +1,13 @@
 ---
-titre: Idées de dîner léger : 8 plats qui calent sans alourdir
-titre_seo: Idées de dîner léger : 8 plats qui calent | FFFood
-description: Un dîner léger n'est pas un dîner de rien. La règle pour composer l'assiette, les cuissons qui demandent peu de gras et 8 plats complets du catalogue.
+titre: Idées de dîner léger : 7 plats qui calent sans alourdir
+titre_seo: Idées de dîner léger : 7 plats qui calent | FFFood
+description: Un dîner léger n'est pas un dîner de rien. La règle pour composer l'assiette, les cuissons qui demandent peu de gras et 7 plats complets du catalogue.
 mot_cle: idées de dîner léger
 publie: 2026-12-11
 ---
 Chercher un dîner léger, c'est souvent finir avec un bol de soupe claire et une faim qui revient à 22 heures. Le problème n'est pas la soupe : c'est qu'il manque quelque chose dans l'assiette. Un dîner léger qui tient jusqu'au lendemain garde une vraie source de protéines, beaucoup de légumes, et allège surtout la cuisson et la sauce.
 
-Ce guide donne cette règle simple, les quatre façons de cuire qui demandent peu ou pas de matière grasse, et huit plats du catalogue FFFood rangés par méthode, avec leurs temps et quantités exacts.
+Ce guide donne cette règle simple, les quatre façons de cuire qui demandent peu ou pas de matière grasse, et sept plats du catalogue FFFood rangés par méthode, avec leurs temps et quantités exacts.
 
 ## La règle de l'assiette légère
 
