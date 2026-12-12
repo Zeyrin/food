@@ -38,6 +38,12 @@ jobs:
       - name: Invariants (parité i18n, crédits photo)
         run: npm run verifier
 
+      # Sans l'empreinte de la version courante du corpus, les foyers
+      # existants prendraient les recettes modifiées pour des retouches
+      # et ne recevraient plus leurs mises à jour (src/lib/corpus.ts).
+      - name: Empreintes du corpus
+        run: npm run corpus:empreintes -- --verifier
+
       # Le build en dernier : c'est le plus lent, et les étapes au-dessus
       # attrapent l'essentiel des régressions avant d'y arriver.
       - name: Build
