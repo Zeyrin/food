@@ -4,6 +4,7 @@ import corpus from './data/recipes.json'
 import type { BasketEntry, ListState, Onglet, Recipe, Verdict } from './types'
 import { buildList, redimensionnerRecette } from './lib/aggregate'
 import { appliquerPiment, reglageDe } from './lib/piment'
+import { mettreAJourDepuisCorpus } from './lib/corpus'
 import { cuisineRecemment, tousLesTags, type Historique } from './lib/propose'
 import { estFavorite, favoris } from './lib/favoris'
 import {
@@ -30,6 +31,7 @@ import {
   lireHistoriqueFoyer,
   lireListe,
   lireRecettes,
+  appliquerMiseAJourCorpus,
   modifierRecette,
   semerCorpusInitial,
   supabase,
@@ -78,6 +80,28 @@ import { mesurer, suivreParcours } from './lib/mesure'
 import { titreRecette } from './lib/traduireRecette'
 
 const CORPUS: Recipe[] = corpus as Recipe[]
+
+/**
+ * Les recettes du corpus que ce foyer a déjà reçues, sur cet appareil.
+ * Sert à ne pas remettre une recette que le foyer a supprimée (voir
+ * mettreAJourDepuisCorpus). `null` : jamais noté ici.
+ */
+const cleCorpusVu = (foyer: string) => `fffood:corpus-vu:${foyer}`
+function corpusVu(foyer: string): Set<string> | null {
+  try {
+    const brut = localStorage.getItem(cleCorpusVu(foyer))
+    return brut ? new Set(JSON.parse(brut) as string[]) : null
+  } catch {
+    return null
+  }
+}
+function memoriserCorpusVu(foyer: string, recettes: Recipe[]) {
+  try {
+    localStorage.setItem(cleCorpusVu(foyer), JSON.stringify(recettes.map((r) => r.id)))
+  } catch {
+    /* stockage plein ou refusé : on réessaiera au prochain lancement */
+  }
+}
 
 /**
  * Un seul écran affiché à la fois, mais empilé plutôt que dans des
@@ -752,7 +776,20 @@ export default function App() {
     void (async () => {
       try {
         const existantes = await lireRecettes(foyer)
-        recevoir(existantes.length > 0 ? existantes : await semerCorpusInitial(foyer, CORPUS))
+        if (existantes.length === 0) {
+          recevoir(await semerCorpusInitial(foyer, CORPUS))
+          memoriserCorpusVu(foyer, CORPUS)
+          return
+        }
+        // Foyer déjà semé : sa copie du corpus date du jour de sa
+        // création. On lui apporte ce qui a changé depuis, sans toucher
+        // aux recettes qu'il a retouchées (voir lib/corpus.ts).
+        const maj = mettreAJourDepuisCorpus(existantes, CORPUS, corpusVu(foyer))
+        recevoir(maj.catalogue)
+        if (maj.aModifier.length > 0 || maj.aAjouter.length > 0) {
+          await appliquerMiseAJourCorpus(foyer, maj.aModifier, maj.aAjouter)
+        }
+        memoriserCorpusVu(foyer, CORPUS)
       } catch (e) {
         // Lecture ou semis refusé (policy, réseau) : on garde l'amorce
         // plutôt qu'un catalogue vide. L'app reste entièrement

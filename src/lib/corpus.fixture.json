@@ -1,0 +1,87 @@
+{
+ "id": "piperade",
+ "titre": "Piperade",
+ "description": "Poivrons et tomates fondus avec des œufs brouillés et du jambon cru. Le Pays basque, en couleurs.",
+ "temps": 40,
+ "portions": 4,
+ "tags": [
+  "français",
+  "végé",
+  "une casserole",
+  "léger"
+ ],
+ "ingredients": [
+  {
+   "nom": "poivron",
+   "quantite": 4,
+   "unite": "piece",
+   "rayon": "fruits-legumes"
+  },
+  {
+   "nom": "tomate",
+   "quantite": 6,
+   "unite": "piece",
+   "rayon": "fruits-legumes"
+  },
+  {
+   "nom": "oignon",
+   "quantite": 2,
+   "unite": "piece",
+   "rayon": "fruits-legumes"
+  },
+  {
+   "nom": "ail",
+   "quantite": 3,
+   "unite": "piece",
+   "rayon": "fruits-legumes"
+  },
+  {
+   "nom": "œuf",
+   "quantite": 6,
+   "unite": "piece",
+   "rayon": "cremerie"
+  },
+  {
+   "nom": "jambon cru",
+   "quantite": 4,
+   "unite": "piece",
+   "rayon": "viande-poisson"
+  },
+  {
+   "nom": "piment d'Espelette",
+   "quantite": 1,
+   "unite": "cc",
+   "rayon": "epicerie",
+   "placard": true
+  },
+  {
+   "nom": "huile d'olive",
+   "quantite": 3,
+   "unite": "cs",
+   "rayon": "epicerie",
+   "placard": true
+  },
+  {
+   "nom": "sel",
+   "quantite": 1,
+   "unite": "cc",
+   "rayon": "epicerie",
+   "placard": true
+  },
+  {
+   "nom": "poivre noir",
+   "quantite": 1,
+   "unite": "cc",
+   "rayon": "epicerie",
+   "placard": true
+  }
+ ],
+ "etapes": [
+  "Émincer les poivrons en fines lanières et les oignons en demi-lunes.",
+  "Les faire fondre 20 min à feu doux dans l'huile, à couvert : la piperade se fait à la patience, pas à feu vif.",
+  "Ajouter l'ail et les tomates pelées en dés, le piment d'Espelette, et laisser réduire 15 min à découvert.",
+  "Faire griller les tranches de jambon cru 1 min par face dans une poêle sèche, les réserver.",
+  "Battre les œufs, les verser dans les légumes et remuer sans arrêt 3 min à feu doux : le mélange doit rester baveux.",
+  "Servir aussitôt, avec le jambon cru posé dessus."
+ ]
+}

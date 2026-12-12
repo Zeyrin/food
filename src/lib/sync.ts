@@ -423,6 +423,46 @@ export async function ajouterRecette(foyer: string, recette: Recipe): Promise<vo
   if (error) throw new Error(error.message)
 }
 
+/**
+ * Fait arriver chez un foyer existant ce qui a changé dans le corpus
+ * depuis sa création (voir lib/corpus.ts) : réécrit les copies jamais
+ * retouchées, ajoute les recettes qu'il n'a jamais reçues.
+ */
+export async function appliquerMiseAJourCorpus(
+  foyer: string,
+  aModifier: Recipe[],
+  aAjouter: Recipe[],
+): Promise<void> {
+  if (!supabase || !(await assurerAcces(foyer))) return
+  const client = supabase
+  if (aAjouter.length > 0) {
+    // Relu juste avant : l'autre téléphone du foyer a pu les ajouter
+    // entre-temps, et un id en double ferait deux fiches identiques.
+    const { data, error } = await client.from('recettes').select('recette->>id').eq('foyer', foyer)
+    if (error) throw new Error(error.message)
+    const deja = new Set((data ?? []).map((l) => Object.values(l as Record<string, string>)[0]))
+    const nouvelles = aAjouter.filter((r) => !deja.has(r.id))
+    if (nouvelles.length > 0) {
+      const { error: erreurAjout } = await client
+        .from('recettes')
+        .insert(nouvelles.map((recette) => ({ foyer, recette })))
+      if (erreurAjout) throw new Error(erreurAjout.message)
+    }
+  }
+  // Par paquets : 138 requêtes d'un coup saturaient la connexion d'un
+  // téléphone en 4G pour une mise à jour qui n'a rien d'urgent.
+  for (let i = 0; i < aModifier.length; i += 10) {
+    const paquet = aModifier.slice(i, i + 10)
+    const resultats = await Promise.all(
+      paquet.map((recette) =>
+        client.from('recettes').update({ recette }).eq('foyer', foyer).eq('recette->>id', recette.id),
+      ),
+    )
+    const echec = resultats.find((r) => r.error)
+    if (echec?.error) throw new Error(echec.error.message)
+  }
+}
+
 export async function modifierRecette(foyer: string, recette: Recipe): Promise<void> {
   if (!supabase) throw new Error(traduire('sync.partageNonConfigureModification'))
   await assurerAcces(foyer)
