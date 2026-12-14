@@ -40,8 +40,8 @@ priorisera les requêtes où le site apparaît déjà sans être cliqué.
 - [x] idées de dîner léger
 - [x] menu de la semaine en hiver
 - [ ] recettes thaïes faciles à la maison
-- [ ] que faire avec du chou-fleur
-- [ ] recettes avec des œufs pour le dîner
+- [ ] que faire avec du chou-fleur (en attente : 3 recettes avec du chou-fleur au catalogue, il en faut au moins 4)
+- [x] recettes avec des œufs pour le dîner
 - [ ] idées de repas avec du poisson
 - [ ] recettes de pommes de terre faciles
 - [ ] desserts faciles de grand-mère
