@@ -43,7 +43,7 @@ priorisera les requêtes où le site apparaît déjà sans être cliqué.
 - [ ] que faire avec du chou-fleur (en attente : 3 recettes avec du chou-fleur au catalogue, il en faut au moins 4)
 - [x] recettes avec des œufs pour le dîner
 - [ ] idées de repas avec du poisson
-- [ ] recettes de pommes de terre faciles
+- [x] recettes de pommes de terre faciles
 - [ ] desserts faciles de grand-mère
 - [ ] entrées faciles pour recevoir
 - [ ] plats du dimanche en famille
