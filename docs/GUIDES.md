@@ -44,7 +44,7 @@ priorisera les requêtes où le site apparaît déjà sans être cliqué.
 - [x] recettes avec des œufs pour le dîner
 - [x] idées de repas avec du poisson
 - [x] recettes de pommes de terre faciles
-- [ ] desserts faciles de grand-mère
+- [x] desserts faciles de grand-mère
 - [ ] entrées faciles pour recevoir
 - [ ] plats du dimanche en famille
 - [ ] repas sans four
