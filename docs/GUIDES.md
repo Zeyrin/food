@@ -45,7 +45,7 @@ priorisera les requêtes où le site apparaît déjà sans être cliqué.
 - [x] idées de repas avec du poisson
 - [x] recettes de pommes de terre faciles
 - [ ] desserts faciles de grand-mère
-- [ ] entrées faciles pour recevoir
+- [x] entrées faciles pour recevoir
 - [ ] plats du dimanche en famille
 - [ ] repas sans four
 
