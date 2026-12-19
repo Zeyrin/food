@@ -46,7 +46,7 @@ priorisera les requêtes où le site apparaît déjà sans être cliqué.
 - [x] recettes de pommes de terre faciles
 - [ ] desserts faciles de grand-mère
 - [ ] entrées faciles pour recevoir
-- [ ] plats du dimanche en famille
+- [x] plats du dimanche en famille
 - [ ] repas sans four
 
 ## Pages « Que faire avec… » (`/ingredient/`)
