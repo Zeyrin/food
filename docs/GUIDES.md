@@ -47,7 +47,7 @@ priorisera les requêtes où le site apparaît déjà sans être cliqué.
 - [x] desserts faciles de grand-mère
 - [x] entrées faciles pour recevoir
 - [x] plats du dimanche en famille
-- [ ] repas sans four
+- [x] repas sans four
 
 ## Pages « Que faire avec… » (`/ingredient/`)
 
